@@ -10,6 +10,8 @@ import {
   getCatsByUserId
 } from '../controllers/cat-controller.js';
 
+import {upload} from '../../middlewares/upload.js';
+
 import { createThumbnail } from '../../middlewares/upload.js';
 import { authenticateToken } from '../../middlewares/authentication.js';
 

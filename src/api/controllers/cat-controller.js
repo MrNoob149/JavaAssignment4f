@@ -44,15 +44,18 @@ const getCatsByUserId = async (req, res, next) => {
 const postCat = async (req, res, next) => {
   try {
     if (!req.file) {
-      return res.status(400).json({ message: 'Please upload a cat image.' });
-    }
+      const error = new Error('Invalid or missing file');
+      error.status = 400;
+      next(error);
+  }
     const cat = {
       ...req.body,
       owner: res.locals.user.user_id,
       filename: req.file.filename,
     };
-    const result = await addCat(cat);
-    res.status(201).json({ message: 'New cat added.', result });
+    const result = await addCat(newCat);
+    if (result.error) {return next(new Error(result.error));}
+    res.status(201).json({message: 'New media item added.', ...result});
   } catch (error) {
     next(error);
   }
