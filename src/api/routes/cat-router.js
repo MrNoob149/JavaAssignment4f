@@ -11,16 +11,22 @@ import {
 } from '../controllers/cat-controller.js';
 
 import { createThumbnail } from '../../middlewares/upload.js';
+import { authenticateToken } from '../../middlewares/authentication.js';
 
 
 const catRouter = express.Router();
 const upload = multer({ dest: 'uploads/' })
 
-catRouter.get('/user/:userId', getCatsByUserId);
+catRouter.get('/user/:userId', authenticateToken, getCatsByUserId);
 
-catRouter.route('/').get(getCat).post(upload.single('cat'), createThumbnail ,postCat);
+catRouter.route('/')
+  .get(getCat)
+  .post(authenticateToken, upload.single('cat'), createThumbnail, postCat);
 
-catRouter.route('/:id').get(getCatById).put(putCat).delete(deleteCat);
+catRouter.route('/:id')
+  .get(getCatById)
+  .put(authenticateToken, putCat)
+  .delete(authenticateToken, deleteCat);
 
 
 export default catRouter;
