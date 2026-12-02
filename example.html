@@ -4,12 +4,38 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <title>Restaurant Menus</title>
     <script type="module" src="main.js" defer></script>
   </head>
 
   <body>
-    <h1>Sample Page</h1>
-    <pre id="restaurant">Loading restaurant information...</pre>
+    <main>
+      <h1>Restaurant Menus</h1>
+
+      <form id="restaurant-search-form">
+        <label for="restaurant-search">Search restaurants</label>
+        <input id="restaurant-search" type="search" placeholder="Restaurant name" />
+        <button type="submit">Search</button>
+      </form>
+
+      <p id="status" role="status" aria-live="polite">Loading</p>
+
+      <div>
+        <label for="restaurant-select">Restaurant</label>
+        <select id="restaurant-select" disabled></select>
+      </div>
+
+      <div>
+        <label for="menu-type">menu type</label>
+        <select id="menu-type" disabled>
+          <option value="daily">daily</option>
+          <option value="weekly">weekly</option>
+          <option value="normal">normal</option>
+        </select>
+      </div>
+
+      <button id="load-menu" type="button" disabled>Show menu</button>
+      <div id="menu-output"></div>
+    </main>
   </body>
 </html>

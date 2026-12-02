@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
-import {findUserByUsername} from '../models/user-model.js';
+import {findUserByUsername} from '../models/user-models.js';
 import 'dotenv/config';
 
 const postLogin = async (req, res) => {
